@@ -1,0 +1,1482 @@
+{
+  "info": {
+    "_postman_id": "4a8c2381-ebe3-4c3e-8c59-b33a076b7253",
+    "name": "Трекер собеседований — API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Лабораторная № 6. Александр Лазарев, ОИСТ-412, вариант 47. Запускайте все папки по порядку с окружением «Трекер собеседований — Mock»."
+  },
+  "item": [
+    {
+      "name": "Вход",
+      "item": [
+        {
+          "name": "Вход кандидата",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Верные учебные данные кандидата.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"candidate_demo\",\n  \"password\": \"training-only\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "0af5216b-0058-41ab-9c95-11af9214b87e",
+              "name": "Вход кандидата",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-mock-match-request-body",
+                    "value": "true"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Верные учебные данные кандидата.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"candidate_demo\",\n  \"password\": \"training-only\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"token\": \"demo-candidate-token\",\n  \"user_id\": 47,\n  \"username\": \"candidate_demo\"\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.token).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(data.user_id).to.be.a(\"number\").and.above(0);",
+                  "  pm.expect(data.username).to.equal(\"candidate_demo\");",
+                  "  pm.environment.set(\"auth_token\", data.token);",
+                  "  pm.environment.set(\"user_id\", data.user_id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Неверный пароль",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "description": "Тот же логин и неверный пароль.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"candidate_demo\",\n  \"password\": \"incorrect\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "9311bee8-07f6-4639-b65a-eb53b48bb389",
+              "name": "Неверный пароль",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-mock-match-request-body",
+                    "value": "true"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Тот же логин и неверный пароль.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"candidate_demo\",\n  \"password\": \"incorrect\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Неверные данные для входа\",\n  \"code\": \"INVALID_CREDENTIALS\"\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.code).to.equal(\"INVALID_CREDENTIALS\");",
+                  "  pm.expect(data.error).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(data).not.to.have.property(\"token\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Отклики",
+      "item": [
+        {
+          "name": "Отклики на этапе собеседования",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications?status=interview",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "interview"
+                }
+              ]
+            },
+            "description": "Фильтр возвращает отклики на этапе собеседования."
+          },
+          "response": [
+            {
+              "id": "fae8ba51-df8e-4aa4-9bc4-fe1391317570",
+              "name": "Отклики на этапе собеседования",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications?status=interview",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "interview"
+                    }
+                  ]
+                },
+                "description": "Фильтр возвращает отклики на этапе собеседования."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"applications\": [\n    {\n      \"id\": 1,\n      \"company_id\": 1,\n      \"position\": \"Frontend-разработчик\",\n      \"applied_on\": \"2026-11-15\",\n      \"status\": \"interview\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.applications).to.be.an(\"array\").and.not.empty;",
+                  "  for (const item of data.applications) {",
+                  "    pm.expect(item.id).to.be.a(\"number\").and.above(0);",
+                  "    pm.expect(item.position).to.be.a(\"string\").and.not.empty;",
+                  "    pm.expect(item.status).to.equal(\"interview\");",
+                  "  }",
+                  "  pm.environment.set(\"first_application_id\", data.applications[0].id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Пустой список отказов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications?status=rejected",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "rejected"
+                }
+              ]
+            },
+            "description": "В учебной выборке откликов с отказом нет."
+          },
+          "response": [
+            {
+              "id": "47065bad-97d6-4390-abfb-7bbaa3b6232b",
+              "name": "Пустой список отказов",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications?status=rejected",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "rejected"
+                    }
+                  ]
+                },
+                "description": "В учебной выборке откликов с отказом нет."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"applications\": []\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.applications).to.deep.equal([]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Создать отклик",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications"
+              ]
+            },
+            "description": "Отклик с компанией, должностью и датой получает начальный статус.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_id\": 1,\n  \"position\": \"QA-инженер\",\n  \"applied_on\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "d98f5f9e-8865-4e3f-8015-838eae108fc3",
+              "name": "Создать отклик",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-mock-match-request-body",
+                    "value": "true"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications"
+                  ]
+                },
+                "description": "Отклик с компанией, должностью и датой получает начальный статус.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"company_id\": 1,\n  \"position\": \"QA-инженер\",\n  \"applied_on\": \"2026-12-01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 47,\n  \"status\": \"applied\",\n  \"company_id\": 1,\n  \"position\": \"QA-инженер\",\n  \"applied_on\": \"2026-12-01\"\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.id).to.be.a(\"number\").and.above(0);",
+                  "  const sent = JSON.parse(pm.request.body.raw);",
+                  "  pm.expect(data).to.include(sent);",
+                  "  pm.expect(data.status).to.equal(\"applied\");",
+                  "  pm.environment.set(\"created_application_id\", data.id);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Должность не заполнена",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications"
+              ]
+            },
+            "description": "Пустое обязательное поле position.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_id\": 1,\n  \"position\": \"\",\n  \"applied_on\": \"2026-12-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "2b237a5e-e3c0-4bdd-bc2b-02cfda8e1f58",
+              "name": "Должность не заполнена",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-mock-match-request-body",
+                    "value": "true"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications"
+                  ]
+                },
+                "description": "Пустое обязательное поле position.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"company_id\": 1,\n  \"position\": \"\",\n  \"applied_on\": \"2026-12-01\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Укажите должность\",\n  \"code\": \"VALIDATION_ERROR\",\n  \"details\": {\n    \"position\": \"Укажите должность\"\n  }\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.code).to.equal(\"VALIDATION_ERROR\");",
+                  "  pm.expect(data.error).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(data.details.position).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Конфликт идентификатора",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications"
+              ]
+            },
+            "description": "В учебном контракте клиент может передать id при импорте. В примере id=1 уже занят.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"company_id\": 1,\n  \"position\": \"QA-инженер\",\n  \"applied_on\": \"2026-12-01\",\n  \"id\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "eb1e7f27-5cad-4e1b-a2b5-c262e52ce461",
+              "name": "Конфликт идентификатора",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-mock-match-request-body",
+                    "value": "true"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications"
+                  ]
+                },
+                "description": "В учебном контракте клиент может передать id при импорте. В примере id=1 уже занят.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"company_id\": 1,\n  \"position\": \"QA-инженер\",\n  \"applied_on\": \"2026-12-01\",\n  \"id\": 1\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Идентификатор отклика уже занят\",\n  \"code\": \"ID_CONFLICT\",\n  \"details\": {\n    \"id\": \"Идентификатор отклика уже занят\"\n  }\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.code).to.equal(\"ID_CONFLICT\");",
+                  "  pm.expect(data.error).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(data.details.id).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Перевести на собеседование",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications/{{created_application_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications",
+                "{{created_application_id}}"
+              ]
+            },
+            "description": "Изменение статуса отклика, ID получен при создании.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"interview\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "e7fdf315-df36-40f8-a925-046309fba631",
+              "name": "Перевести на собеседование",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-mock-match-request-body",
+                    "value": "true"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications/47",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications",
+                    "47"
+                  ]
+                },
+                "description": "Изменение статуса отклика, ID получен при создании.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"interview\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 47,\n  \"status\": \"interview\",\n  \"company_id\": 1,\n  \"position\": \"QA-инженер\",\n  \"applied_on\": \"2026-12-01\"\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.id).to.equal(Number(pm.environment.get(\"created_application_id\")));",
+                  "  pm.expect(data.status).to.equal(JSON.parse(pm.request.body.raw).status);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Изменение неизвестного отклика",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "x-mock-match-request-body",
+                "value": "true"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications",
+                "9999"
+              ]
+            },
+            "description": "Передан ID отсутствующего отклика.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"interview\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "id": "7300c9c4-79da-4f45-b1b3-fbcefc738c0c",
+              "name": "Изменение неизвестного отклика",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "x-mock-match-request-body",
+                    "value": "true"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications",
+                    "9999"
+                  ]
+                },
+                "description": "Передан ID отсутствующего отклика.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"interview\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Отклик не найден\",\n  \"code\": \"APPLICATION_NOT_FOUND\"\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.code).to.equal(\"APPLICATION_NOT_FOUND\");",
+                  "  pm.expect(data.error).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удалить созданный отклик",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications/{{created_application_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications",
+                "{{created_application_id}}"
+              ]
+            },
+            "description": "Подтверждение удаления по ID из ответа на создание."
+          },
+          "response": [
+            {
+              "id": "cb1d0450-d0c8-4932-b241-3be29927bbaa",
+              "name": "Удалить созданный отклик",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications/47",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications",
+                    "47"
+                  ]
+                },
+                "description": "Подтверждение удаления по ID из ответа на создание."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"id\": 47,\n  \"deleted\": true\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.id).to.equal(Number(pm.environment.get(\"created_application_id\")));",
+                  "  pm.expect(data.deleted).to.equal(true);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Удаление неизвестного отклика",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/applications/9999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "applications",
+                "9999"
+              ]
+            },
+            "description": "Удаление по отсутствующему ID."
+          },
+          "response": [
+            {
+              "id": "5b4bd6d0-3166-49b6-b444-0a6249817209",
+              "name": "Удаление неизвестного отклика",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/applications/9999",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "applications",
+                    "9999"
+                  ]
+                },
+                "description": "Удаление по отсутствующему ID."
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Отклик не найден\",\n  \"code\": \"APPLICATION_NOT_FOUND\"\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.code).to.equal(\"APPLICATION_NOT_FOUND\");",
+                  "  pm.expect(data.error).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Справочник статусов",
+      "item": [
+        {
+          "name": "Все статусы откликов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/statuses",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "statuses"
+              ]
+            },
+            "description": "Полный справочник из пяти статусов трекера."
+          },
+          "response": [
+            {
+              "id": "74bdc2a0-6774-4eca-9093-edb12d085408",
+              "name": "Все статусы откликов",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/statuses",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "statuses"
+                  ]
+                },
+                "description": "Полный справочник из пяти статусов трекера."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"statuses\": [\n    {\n      \"code\": \"applied\",\n      \"title\": \"Отклик отправлен\"\n    },\n    {\n      \"code\": \"test\",\n      \"title\": \"Тестовое задание\"\n    },\n    {\n      \"code\": \"interview\",\n      \"title\": \"Собеседование\"\n    },\n    {\n      \"code\": \"offer\",\n      \"title\": \"Оффер\"\n    },\n    {\n      \"code\": \"rejected\",\n      \"title\": \"Отказ\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.statuses.map(s => s.code)).to.have.members([\"applied\", \"test\", \"interview\", \"offer\", \"rejected\"]);",
+                  "  for (const s of data.statuses) pm.expect(s.title).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Найти оффер по коду",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/statuses?code=offer",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "statuses"
+              ],
+              "query": [
+                {
+                  "key": "code",
+                  "value": "offer"
+                }
+              ]
+            },
+            "description": "Поиск статуса по коду offer."
+          },
+          "response": [
+            {
+              "id": "9586264a-b1b7-4908-9071-4ca094d213dc",
+              "name": "Найти оффер по коду",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/statuses?code=offer",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "statuses"
+                  ],
+                  "query": [
+                    {
+                      "key": "code",
+                      "value": "offer"
+                    }
+                  ]
+                },
+                "description": "Поиск статуса по коду offer."
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"statuses\": [\n    {\n      \"code\": \"offer\",\n      \"title\": \"Оффер\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.statuses).to.deep.equal([{code: \"offer\", title: \"Оффер\"}]);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Неизвестный код статуса",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/statuses?code=unknown",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "statuses"
+              ],
+              "query": [
+                {
+                  "key": "code",
+                  "value": "unknown"
+                }
+              ]
+            },
+            "description": "Фильтру передан неизвестный код."
+          },
+          "response": [
+            {
+              "id": "036cb2e1-7b7c-4cb2-900d-e5507c464f18",
+              "name": "Неизвестный код статуса",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{auth_token}}"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/statuses?code=unknown",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "statuses"
+                  ],
+                  "query": [
+                    {
+                      "key": "code",
+                      "value": "unknown"
+                    }
+                  ]
+                },
+                "description": "Фильтру передан неизвестный код."
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                }
+              ],
+              "body": "{\n  \"error\": \"Неизвестный код статуса\",\n  \"code\": \"UNKNOWN_STATUS\",\n  \"details\": {\n    \"code\": \"Неизвестный код статуса\"\n  }\n}",
+              "_postman_previewlanguage": "json",
+              "cookie": []
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Ответ в формате JSON\", () => pm.response.to.be.json);",
+                  "pm.test(\"Содержимое ответа соответствует сценарию\", () => {",
+                  "  const data = pm.response.json();",
+                  "  pm.expect(data.code).to.equal(\"UNKNOWN_STATUS\");",
+                  "  pm.expect(data.error).to.be.a(\"string\").and.not.empty;",
+                  "  pm.expect(data.details.code).to.be.a(\"string\").and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
